@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA 67</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>67 · +67 AURA · 67 · SIX SEVEN · 67 · +67 AURA · 67 · SIX SEVEN · </span>
+      <span>67 · +67 AURA · 67 · SIX SEVEN · 67 · +67 AURA · 67 · SIX SEVEN · </span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="kicker">Nivel de aura actual</p>
+      <h1>AURA<span class="num">67</span></h1>
+      <p class="hero-text">Entras, no dices nada y ya has ganado 67 puntos de aura. Así funciona.</p>
+      <a class="btn" href="#farmear">Farmear aura</a>
+    </section>
+
+    <section id="farmear" class="section farm">
+      <h2>Farmea tu aura</h2>
+      <p class="score-label">Tu aura</p>
+      <p class="score" id="score">0</p>
+      <button class="btn" id="boton" type="button">+67 aura</button>
+      <p class="rank" id="rango">Rango: NPC</p>
+    </section>
+
+    <section class="section">
+      <h2>Rangos de aura</h2>
+      <ul class="ranks">
+        <li><span>NPC</span><b>0</b></li>
+        <li><span>Tiene su rollo</span><b>67</b></li>
+        <li><span>Aura sospechosa</span><b>670</b></li>
+        <li><span>Main character</span><b>6.700</b></li>
+        <li><span>Aura infinita</span><b>67.000</b></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Cómo ganar aura</h2>
+      <div class="cards">
+        <article class="card plus"><b>+67</b><p>Llegar tarde con cara de que todo está bajo control.</p></article>
+        <article class="card plus"><b>+67</b><p>Callarte justo cuando todos esperan que hables.</p></article>
+        <article class="card minus"><b>-67</b><p>Decir "no tengo batería" con el cargador en la mochila.</p></article>
+        <article class="card plus"><b>+670</b><p>Decir 67 en el momento exacto.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>67 · 67 · 67 · Hecho con aura</p>
+  </footer>
+
+  <script>
+    var score = 0;
+    var scoreEl = document.getElementById('score');
+    var rangoEl = document.getElementById('rango');
+    var rangos = [[67000, 'Aura infinita'], [6700, 'Main character'], [670, 'Aura sospechosa'], [67, 'Tiene su rollo'], [0, 'NPC']];
+
+    document.getElementById('boton').addEventListener('click', function () {
+      score += 67;
+      scoreEl.textContent = score.toLocaleString('es-ES');
+      for (var i = 0; i < rangos.length; i++) {
+        if (score >= rangos[i][0]) { rangoEl.textContent = 'Rango: ' + rangos[i][1]; break; }
+      }
+      scoreEl.classList.remove('pop');
+      void scoreEl.offsetWidth;
+      scoreEl.classList.add('pop');
+    });
+  </script>
+</body>
+</html>

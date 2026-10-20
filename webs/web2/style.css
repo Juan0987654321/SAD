@@ -1,0 +1,124 @@
+:root {
+  --void: #07030f;
+  --panel: #150a2a;
+  --gold: #ffd400;
+  --violet: #9b30ff;
+  --cyan: #19f0ff;
+  --text: #f6f0ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, .score, .card b { font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+
+/* Cinta de 67 */
+.marquee { background: var(--gold); color: var(--void); overflow: hidden; white-space: nowrap; font-family: "Bowlby One", Impact, sans-serif; padding: 0.4rem 0; }
+.marquee-track { display: inline-flex; animation: scroll 20s linear infinite; }
+.marquee-track span { padding-right: 1rem; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* Hero: el 67 gigante con aura */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: clamp(4rem, 10vw, 8rem) 1.2rem clamp(4rem, 10vw, 7rem);
+  isolation: isolate;
+}
+.kicker { font-weight: 700; color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+  font-size: clamp(4rem, 17vw, 11rem);
+  margin: 0.5rem 0 1.5rem;
+  text-shadow: 0 0 30px rgba(155, 48, 255, 0.9);
+}
+.hero .num {
+  font-size: 1.9em;
+  background: linear-gradient(180deg, var(--gold) 20%, #ff8a00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 40px rgba(255, 212, 0, 0.8));
+}
+.hero-text { max-width: 36ch; margin: 0 auto; font-size: 1.2rem; }
+
+.rings { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; }
+.rings i {
+  position: absolute;
+  width: min(80vw, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--violet);
+  box-shadow: 0 0 60px var(--violet), inset 0 0 60px var(--violet);
+  opacity: 0;
+  animation: ring 4.5s ease-out infinite;
+}
+.rings i:nth-child(2) { animation-delay: 1.5s; border-color: var(--gold); box-shadow: 0 0 60px var(--gold), inset 0 0 60px var(--gold); }
+.rings i:nth-child(3) { animation-delay: 3s; border-color: var(--cyan); box-shadow: 0 0 60px var(--cyan), inset 0 0 60px var(--cyan); }
+@keyframes ring { 0% { transform: scale(0.3); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
+
+.btn {
+  display: inline-block;
+  margin-top: 1.8rem;
+  padding: 1rem 2.2rem;
+  background: var(--gold);
+  color: var(--void);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(255, 212, 0, 0.7);
+  transition: transform 0.15s, background 0.2s;
+}
+.btn:hover { background: var(--cyan); box-shadow: 0 0 28px rgba(25, 240, 255, 0.8); }
+.btn:active { transform: scale(0.94); }
+
+/* Secciones */
+.section { padding: clamp(3rem, 7vw, 5.5rem) 1.2rem; max-width: 960px; margin: 0 auto; }
+.section h2 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 1.5rem; color: var(--gold); text-shadow: 0 0 20px rgba(255, 212, 0, 0.5); }
+
+.farm { text-align: center; }
+.score-label { color: var(--cyan); font-weight: 700; }
+.score { font-size: clamp(4rem, 16vw, 9rem); line-height: 1.1; color: var(--text); text-shadow: 0 0 30px var(--violet); }
+.score.pop { animation: pop 0.25s ease-out; }
+@keyframes pop { 0% { transform: scale(1.18); color: var(--gold); } 100% { transform: scale(1); } }
+.rank { margin-top: 1.2rem; font-weight: 700; font-size: 1.2rem; }
+
+/* Rangos */
+.ranks { list-style: none; background: var(--panel); border: 2px solid var(--violet); border-radius: 24px; box-shadow: 0 0 34px rgba(155, 48, 255, 0.5); overflow: hidden; }
+.ranks li { display: flex; justify-content: space-between; padding: 1rem 1.4rem; font-weight: 700; }
+.ranks li + li { border-top: 1px solid rgba(155, 48, 255, 0.4); }
+.ranks b { color: var(--gold); }
+
+/* Tarjetas */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.card { background: var(--panel); border-radius: 24px; padding: 1.4rem; border: 2px solid; }
+.card b { display: block; font-size: 2.6rem; line-height: 1.1; margin-bottom: 0.5rem; }
+.plus { border-color: var(--gold); box-shadow: 0 0 22px rgba(255, 212, 0, 0.35); }
+.plus b { color: var(--gold); }
+.minus { border-color: var(--cyan); box-shadow: 0 0 22px rgba(25, 240, 255, 0.35); }
+.minus b { color: var(--cyan); }
+
+footer { text-align: center; padding: 2rem 1rem 3rem; font-weight: 700; color: var(--violet); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .rings i, .score.pop { animation: none; }
+  .rings i:first-child { opacity: 0.5; transform: scale(0.9); }
+}

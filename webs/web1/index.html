@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIEL | Estilista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="logo" href="#inicio">Biel</a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#reservar">Reservar</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <p class="hero-small">Estilista de pelo, color y looks</p>
+      <h1>BIEL</h1>
+      <p class="hero-text">Cortes, color y estilismo para que te veas como te sientes por dentro: suave, atrevido y totalmente tú.</p>
+      <a class="btn" href="#reservar">Reserva tu cita</a>
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+    </section>
+
+    <section id="servicios" class="section">
+      <h2>Servicios</h2>
+      <ul class="menu">
+        <li><span class="name">Corte y peinado</span><span class="dots"></span><span class="price">25 €</span></li>
+        <li><span class="name">Color completo</span><span class="dots"></span><span class="price">55 €</span></li>
+        <li><span class="name">Mechas y babylights</span><span class="dots"></span><span class="price">70 €</span></li>
+        <li><span class="name">Color fantasía (rosa, lila, mint…)</span><span class="dots"></span><span class="price">80 €</span></li>
+        <li><span class="name">Asesoría de imagen y look completo</span><span class="dots"></span><span class="price">45 €</span></li>
+        <li><span class="name">Peinado para evento</span><span class="dots"></span><span class="price">35 €</span></li>
+      </ul>
+      <p class="note">Precios orientativos. Cada pelo es distinto, así que te confirmo el precio final en la consulta.</p>
+    </section>
+
+    <section id="sobre-mi" class="section about">
+      <div class="photo" role="img" aria-label="Aquí irá la foto de Biel"><span>Tu foto aquí</span></div>
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Soy Biel, estilista y creo que el pelo es la forma más rápida de contar quién eres. Me encanta el color, los flequillos con carácter y los looks que mezclan lo dulce con lo atrevido.</p>
+        <p>En mi silla no hay normas de cómo "deberías" verte. Vienes con una idea (o sin ninguna), lo hablamos y lo hacemos tuyo.</p>
+      </div>
+    </section>
+
+    <section id="trabajos" class="section">
+      <h2>Trabajos</h2>
+      <div class="gallery">
+        <div class="tile t1">Bob rosa</div>
+        <div class="tile t2">Rubio perla</div>
+        <div class="tile t3">Flequillo cortina</div>
+        <div class="tile t4">Lila pastel</div>
+      </div>
+    </section>
+
+    <section id="reservar" class="section booking">
+      <h2>Reservar</h2>
+      <p>Escríbeme y buscamos hueco. Respondo en menos de un día.</p>
+      <form action="#" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Mensaje enviado';">
+        <label>Nombre
+          <input type="text" name="nombre" required>
+        </label>
+        <label>Servicio
+          <select name="servicio">
+            <option>Corte y peinado</option>
+            <option>Color completo</option>
+            <option>Mechas y babylights</option>
+            <option>Color fantasía</option>
+            <option>Asesoría de imagen</option>
+            <option>Peinado para evento</option>
+          </select>
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="4" placeholder="Cuéntame qué tienes en mente"></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Biel. Hecho con cariño.</p>
+  </footer>
+
+</body>
+</html>
