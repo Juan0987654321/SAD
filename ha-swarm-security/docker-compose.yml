@@ -1,0 +1,99 @@
+services:
+  haproxy:
+    image: haproxy:2.8-alpine
+    user: "99:99"
+    ports:
+      - target: 8080
+        published: 8080
+        protocol: tcp
+        mode: ingress
+      - target: 8443
+        published: 8443
+        protocol: tcp
+        mode: ingress
+    configs:
+      - source: haproxy_config
+        target: /usr/local/etc/haproxy/haproxy.cfg
+    secrets:
+      - source: ssl_cert
+        target: /usr/local/etc/haproxy/certs/server.pem
+    networks:
+      - frontal
+      - interna
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+        delay: 3s
+        max_attempts: 5
+      placement:
+        max_replicas_per_node: 1
+
+  app1:
+    image: nginxinc/nginx-unprivileged:alpine
+    configs:
+      - source: html_app1
+        target: /usr/share/nginx/html/index.html
+    networks:
+      - interna
+    cap_drop:
+      - ALL
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 3s
+        max_attempts: 5
+
+  app2:
+    image: nginxinc/nginx-unprivileged:alpine
+    configs:
+      - source: html_app2
+        target: /usr/share/nginx/html/index.html
+    networks:
+      - interna
+    cap_drop:
+      - ALL
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 3s
+        max_attempts: 5
+
+  app3:
+    image: nginxinc/nginx-unprivileged:alpine
+    configs:
+      - source: html_app3
+        target: /usr/share/nginx/html/index.html
+    networks:
+      - interna
+    cap_drop:
+      - ALL
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 3s
+        max_attempts: 5
+
+configs:
+  haproxy_config:
+    file: ./haproxy/haproxy.cfg
+  html_app1:
+    file: ./app1/index.html
+  html_app2:
+    file: ./app2/index.html
+  html_app3:
+    file: ./app3/index.html
+
+secrets:
+  ssl_cert:
+    file: ./certs/server.pem
+
+networks:
+  frontal:
+    driver: overlay
+  interna:
+    driver: overlay
+    internal: true
